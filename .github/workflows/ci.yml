@@ -1,0 +1,22 @@
+# This repository's checks: edom's reusable workflow (edom's .github/workflows/package.yml,
+# its decision 0201) checks it out with edom's main beside it, builds it against that
+# checkout, and runs `just check` (fmt, clippy, the tests, the spec) in edom's dev shell.
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    # At edom's main, not pinned to a commit: this repository is checked against edom's
+    # main, so the workflow that does it follows main too.
+    uses: edom-editor/edom/.github/workflows/package.yml@main
