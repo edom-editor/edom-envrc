@@ -1,0 +1,47 @@
+[package]
+name = "edom-envrc"
+description = "The envrc package: project environments from direnv (envrc.el), over the core's package API"
+version = "0.1.0"
+edition = "2021"
+license = "0BSD"
+readme = "README.md"
+publish = false
+# One test binary for all of tests/ (tests/all.rs, decision 0153).
+autotests = false
+
+[dependencies]
+# The package API, not the core (decision 0039; packages/api/tests/facade.rs).
+edom-api = { git = "https://github.com/edom-editor/edom", branch = "main" }
+# direnv's `export json`. Already in the build through the core.
+serde_json = { version = "1", features = ["preserve_order"] }
+# zlib for direnv's DIRENV_WATCHES. Pure Rust; already in the build through png.
+miniz_oxide = "0.8"
+
+[dev-dependencies]
+# The engine, for the mode line as it draws it (`petra::testing`).
+petra = { git = "https://github.com/edom-editor/edom", branch = "main" }
+# What the tests share (decision 0153).
+edom-test-support = { git = "https://github.com/edom-editor/edom", branch = "main", features = ["editor"] }
+# An example init file's keys, bound from Rust (decision 0127).
+edom-example-config = { git = "https://github.com/edom-editor/edom", branch = "main" }
+# Tests drive the whole editor, so they may use the core directly.
+edom-core = { git = "https://github.com/edom-editor/edom", branch = "main" }
+# The packages compiled into edom, for tests that drive edom as the app has it
+# (decision 0039).
+edom-dist = { git = "https://github.com/edom-editor/edom", branch = "main" }
+# The language client, which hears the environments' events, for the tests of how a
+# server is offered a restart (decision 0179): envrc itself does not depend on it.
+edom-lsp = { git = "https://github.com/edom-editor/edom-lsp", branch = "main" }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[[test]]
+name = "all"
+path = "tests/all.rs"
+
+# A repository of its own (edom decision 0182), not a member of another workspace.
+[workspace]

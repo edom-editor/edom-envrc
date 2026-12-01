@@ -1,0 +1,7 @@
+edom-envrc is under the BSD Zero Clause License (LICENSE).
+
+It is an independent implementation of the documented interface of envrc.el: its
+manual and behaviour observed from the outside. It contains no code of envrc.el; the
+names of its commands, variables, keys and menus are kept so that what users and Lisp
+code know carries over. edom-envrc is not affiliated with or endorsed by the authors of
+envrc.el.
